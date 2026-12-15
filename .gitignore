@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+SuperServerRagnarok/database.db
+RagnarokPython/Music/*
+!RagnarokPython/Music/README.md
+# Android
+*.iml
+.gradle/
+local.properties
+RagnarokApp/build/
+RagnarokApp/app/build/
+RagnarokApp/.idea/

@@ -910,13 +910,15 @@ def rock_hero(screen, clock, first_player):
 
 
 def game_music(type_music):
-    music = [os.getcwd() + "\\Music\\Alice Cooper - School's Out.mp3",
-             os.getcwd() + "\\Music\\Poison - Talk Dirty To Me.mp3",
-             os.getcwd() + "\\Music\\The Strokes - Reptilia.mp3",
-             os.getcwd() + "\\Music\\Priestess - Lay Down.mp3",
-             os.getcwd() + "\\Music\\The Who - The Seeker.mp3"]
-    pygame.mixer.init()
-    pygame.mixer.music.load(music[type_music])
+    # Background music: any .mp3/.ogg/.wav file placed in the Music folder.
+    # The songs used in the original project are not included in the repository (copyright).
+    music_dir = os.path.join(os.getcwd(), "Music")
+    music = sorted(os.path.join(music_dir, f) for f in os.listdir(music_dir)
+                   if f.lower().endswith((".mp3", ".ogg", ".wav"))) if os.path.isdir(music_dir) else []
+    pygame.mixer.init()  # also needed for the later mixer.stop() calls when there is no music
+    if not music:
+        return
+    pygame.mixer.music.load(music[type_music % len(music)])
     pygame.mixer.music.play()
 
 
